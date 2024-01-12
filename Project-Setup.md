@@ -34,7 +34,7 @@ rootProject.name = 'Project name goes here'
 include 'common', 'forge', 'fabric'
 ```
 
-The `build.gradle` file of the common module should define tasks common to all subprojects, such as the group id, your mod's version, maven repositories, and the jar manifest attributes.
+The `build.gradle` file of the root project should define tasks common to all subprojects, such as the group id, your mod's version, maven repositories, and the jar manifest attributes.
 
 ```groovy
 subprojects {
@@ -51,6 +51,10 @@ subprojects {
     // Phantom loader artifacts are stored in the Maven central repository
     repositories {
         mavenCentral()
+        maven {
+            name = 'CurseMaven'
+            url = 'https://cursemaven.com'
+        }
     }
 
     // Jar manifest attributes
@@ -140,8 +144,8 @@ dependencies {
     minecraft "net.minecraftforge:forge:${minecraftVersion}-${forgeVersion}"
     // Common module dependency
     implementation project(':common')
-    // Phantom library dependency
-    implementation fg.deobf("io.github.phantomloader:library-forge:${phantomVersion}")
+    // Phantom library dependency (replace this with the correct version)
+    implementation fg.deobf("curse.maven:phantom-loader-958545:5015763")
     // The annotation processor will generate loader-specific code when you run ./gradlew build
     annotationProcessor fg.deobf("io.github.phantomloader:library-forge:${phantomVersion}")
     annotationProcessor "io.github.phantomloader:processor-forge:${phantomVersion}"
@@ -208,8 +212,8 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}+${minecraftVersion}"
     // Common module dependency
     implementation project(':common')
-    // Phantom library dependency
-    modImplementation "io.github.phantomloader:library-fabric:${phantomVersion}"
+    // Phantom library dependency (replace this with the correct version)
+    modImplementation "curse.maven:phantom-loader-958545:5015762"
     // The annotation processor will generate loader-specific code when you run ./gradlew build
     annotationProcessor "io.github.phantomloader:library-fabric:${phantomVersion}"
     annotationProcessor "net.fabricmc:fabric-loader:${fabricVersion}"
@@ -235,7 +239,7 @@ processResources {
 The Phantom annotation processor will generate loader-specific code and mod files when you run `./gradlew build`.
 To do that, it requires some options to be passed to the compiler.
 
-Compiler options can be added in gradle by adding `options.compilerArgs.add "-AoptionName=value"` inside the `JavaCompile task.
+Compiler options can be added in gradle by adding `options.compilerArgs.add "-AoptionName=value"` inside the `JavaCompile` task.
 It is a good idea to store these options in the `gradle.properties` file and add them with `options.compilerArgs.add "-AoptionName=${optionName}"`, since most of them are needed both in the Fabric and in the Forge module.
 
 Example:
